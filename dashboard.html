@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pluto - Smart Energy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+
+<div id="toast-container"></div>
+
+<div class="sidebar">
+  <h2>🪐 Pluto OS</h2>
+  <p onclick="showTab('dashboard')">🏠 Dashboard</p>
+  <p onclick="showTab('rooms')">🏢 Live Rooms</p>
+  <p onclick="showTab('analytics')">📈 Analytics</p>
+  <br><br>
+  <button id="reportBtn" onclick="downloadReport()" style="width: 100%; margin-top: 20px;">📥 Download Report</button>
+  
+  <button id="ecoBtn" onclick="toggleEcoMode()" style="width: 100%; margin-top: 15px; background: #30363d; border: 1px solid rgba(255,255,255,0.1);">🌱 Enable Eco Mode</button>
+  
+  <button id="powerBtn" onclick="toggleHighPowerMode()" style="width: 100%; margin-top: 15px; background: #30363d; border: 1px solid rgba(255,255,255,0.1);">🚀 High Power Mode</button>
+
+  <button id="emergencyBtn" onclick="toggleEmergency()" style="width: 100%; margin-top: 15px; background: #30363d; border: 1px solid rgba(255,255,255,0.1);">⚠️ Demand Response</button>
+</div>
+
+<div class="main">
+
+  <div class="topbar">
+    <span id="welcome"></span>
+  </div>
+
+  <div id="dashboardTab">
+    <div class="content">
+
+      <div class="left">
+        <div class="card">
+          <h3>🏫 Facility Map (Live) </h3>
+          <div id="map" class="grid"></div>
+        </div>
+
+        <div class="card">
+          <h3>🧠 AI Operations Insights</h3>
+          <ul id="ai"></ul>
+
+          <h4 style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">📜 Event Log </h4>
+          <ul id="history"></ul>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="card">
+          <h3>📊 Real-Time Consumption </h3>
+          <canvas id="chart"></canvas>
+        </div>
+
+        <div class="card">
+          <h3>🚨 Active Alerts </h3>
+          <ul id="alerts"></ul>
+        </div>
+
+        <div class="card">
+          <h3>🌍 Environmental Impact </h3>
+          <p>⚡ Energy Saved: <span id="energySaved" style="color: #2ea043; font-weight: bold;">0</span> </p>
+          <p>💰 Money Saved: <span style="color: #2ea043; font-weight: bold;">₹</span><span id="moneySaved" style="color: #2ea043; font-weight: bold;">0</span> </p>
+          <p>🌱 Carbon Offset: <span id="co2" style="color: #2ea043; font-weight: bold;">0</span> </p>
+          <p id="co2-translation" style="font-size: 13px; color: #8b949e; margin-top: -10px;">🌳 Equivalent to 0 trees planted </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="roomsTab" style="display:none">
+    <div class="card">
+      <h3>🏢 Detailed Room Analytics </h3>
+      <p>Monitor individual sensors for precision tracking. </p>
+      <div id="roomsDetail"></div>
+    </div>
+  </div>
+
+  <div id="analyticsTab" style="display:none">
+    <div class="content">
+      <div class="left">
+        <div class="card">
+          <h3>🔮 7-Day Energy Forecast (AI Generated)</h3>
+          <canvas id="forecastChart" height="120"></canvas>
+        </div>
+      </div>
+      <div class="right">
+        <div class="card">
+          <h3>🧠 Executive Insights </h3>
+          <ul id="aiInsights" style="line-height: 1.8;">
+            <li>⏳ Analyzing historical models... </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🌍 Lifetime Impact </h3>
+          <p>⚡ Energy: <span id="a_energy" style="color: #5865F2; font-weight: bold;"></span> </p>
+          <p>💰 Funds: <span id="a_money" style="color: #5865F2; font-weight: bold;"></span> </p>
+          <p>🌱 Carbon: <span id="a_co2" style="color: #5865F2; font-weight: bold;"></span> </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ai-fab" onclick="toggleTerminal()">🤖</div>
+  
+  <div id="ai-terminal" style="display: none;">
+    <div class="terminal-header">
+      <span>> Pluto Core AI</span>
+      <span style="cursor: pointer; color: #ff7b72;" onclick="toggleTerminal()">✖</span>
+    </div>
+    <div class="terminal-body" id="t-body">
+      <div class="t-msg ai">> System initialized. Type <strong>/help</strong> for commands.</div>
+    </div>
+    <div class="terminal-footer">
+      <span style="color: #34d399; margin-right: 10px;">></span>
+      <input type="text" id="t-input" placeholder="Awaiting command..." autocomplete="off" onkeypress="handleTerminal(event)">
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

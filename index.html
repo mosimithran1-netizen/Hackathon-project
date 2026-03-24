@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pluto OS - Secure Login</title>
+  <style>
+    /* Premium Login Specific Styles */
+    :root {
+      --bg-dark: #05070a;
+      --glow-green: #2ea043;
+      --glass-bg: rgba(22, 27, 34, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-dark);
+      overflow: hidden;
+      color: #c9d1d9;
+    }
+
+    /* Animated Ambient Background Glow */
+    .ambient-glow {
+      position: absolute;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(46,160,67,0.15) 0%, rgba(5,7,10,0) 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 8s infinite alternate ease-in-out;
+      z-index: 0;
+    }
+
+    @keyframes pulse {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+      100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    }
+
+    /* Glassmorphism Login Card */
+    .login-container {
+      position: relative;
+      z-index: 10;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 50px 40px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      text-align: center;
+    }
+
+    .logo-area { margin-bottom: 30px; }
+    .logo-area h1 { margin: 0; font-size: 2.2rem; color: #fff; letter-spacing: 1px; }
+    .logo-area p { margin: 10px 0 0 0; color: #8b949e; font-size: 0.95rem; }
+
+    /* Custom Inputs */
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(1, 4, 9, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input:focus {
+      border-color: var(--glow-green);
+      box-shadow: 0 0 15px rgba(46, 160, 67, 0.3);
+    }
+
+    /* Button and Loading Animation */
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      background: #238636;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-btn:hover { background: #2ea043; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(46, 160, 67, 0.4); }
+    .login-btn:disabled { background: #1a5c27; cursor: not-allowed; transform: none; box-shadow: none; color: transparent; }
+
+    /* The Loading Spinner */
+    .spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      position: absolute;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Error Message */
+    .error-msg {
+      color: #da3633;
+      font-size: 0.85rem;
+      margin-top: 15px;
+      min-height: 20px;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow"></div>
+
+  <div class="login-container">
+    <div class="logo-area">
+      <h1>🪐 Pluto OS</h1>
+      <p>Enterprise Grid Management</p>
+    </div>
+
+    <div class="input-group">
+      <label for="username">Operator ID</label>
+      <input type="text" id="username" placeholder="Enter your username" autocomplete="off">
+    </div>
+
+    <div class="input-group">
+      <label for="password">Security Clearance</label>
+      <input type="password" id="password" placeholder="Enter your password">
+    </div>
+
+    <button class="login-btn" id="loginBtn" onclick="attemptLogin()">
+      <span id="btnText">Secure Login</span>
+      <div class="spinner" id="spinner"></div>
+    </button>
+
+    <div class="error-msg" id="errorMsg">Authentication Failed.</div>
+  </div>
+
+  <script>
+    function attemptLogin() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const btn = document.getElementById("loginBtn");
+      const btnText = document.getElementById("btnText");
+      const spinner = document.getElementById("spinner");
+      const errorMsg = document.getElementById("errorMsg");
+
+      // Hide previous errors
+      errorMsg.style.opacity = "0";
+
+      // Basic Validation
+      if (!user || !pass) {
+        errorMsg.innerText = "⚠️ Please provide both Operator ID and Security Clearance.";
+        errorMsg.style.opacity = "1";
+        return;
+      }
+
+      // 1. Trigger the "Authenticating" UI State
+      btn.disabled = true;
+      spinner.style.display = "block";
+
+      // 2. Simulate a secure network request delay (1.5 seconds)
+      setTimeout(() => {
+        // For the hackathon demo, we accept any password as long as it's typed, 
+        // but we make it look like we are validating it!
+        if (pass.length < 4) {
+          btn.disabled = false;
+          spinner.style.display = "none";
+          btnText.style.color = "white";
+          errorMsg.innerText = "❌ Security Clearance too weak or invalid.";
+          errorMsg.style.opacity = "1";
+        } else {
+          // Success! Save user and redirect to dashboard
+          localStorage.setItem("user", user);
+          window.location.href = "dashboard.html";
+        }
+      }, 1500); // 1.5 second loading delay for realism
+    }
+
+    // Allow hitting "Enter" to submit
+    document.addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        attemptLogin();
+      }
+    });
+  </script>
+
+</body>
+</html>
