@@ -8,64 +8,109 @@
 
 * { box-sizing: border-box; }
 
+/* SLEEK DARK SCROLLBARS */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #010409; }
 ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: #8b949e; }
 
-/* Fixed Layout so nothing overlaps or gets pushed off screen */
+/* MAIN LAYOUT STRUCTURE */
 body {
-  margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: var(--bg-gradient); background-attachment: fixed;
-  color: var(--text); min-height: 100vh; display: flex;
+  margin: 0; padding: 0; 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-gradient); 
+  background-attachment: fixed;
+  color: var(--text); 
+  min-height: 100vh; 
+  display: flex; /* Keeps sidebar and main content side-by-side */
 }
 
 .sidebar {
-  width: 260px; flex-shrink: 0; height: 100vh;
-  background: var(--sidebar); backdrop-filter: blur(10px);
-  position: sticky; top: 0; padding: 30px 20px;
-  border-right: 1px solid rgba(255, 255, 255, 0.05); z-index: 100; overflow-y: auto; 
+  width: 260px; 
+  flex-shrink: 0; 
+  height: 100vh;
+  background: var(--sidebar); 
+  backdrop-filter: blur(10px);
+  position: sticky; 
+  top: 0; 
+  padding: 30px 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.05); 
+  z-index: 100; 
+  overflow-y: auto; 
 }
 
 .sidebar h2 { color: #fff; margin-bottom: 30px; text-align: center; }
-.sidebar p { cursor: pointer; padding: 12px; border-radius: 8px; transition: all 0.3s ease; font-weight: bold; }
+.sidebar p { 
+  cursor: pointer; 
+  padding: 12px; 
+  border-radius: 8px; 
+  transition: all 0.3s ease; 
+  font-weight: bold; 
+}
 .sidebar p:hover { background: rgba(255, 255, 255, 0.1); transform: translateX(5px); }
 
 .main {
-  flex-grow: 1; padding: 30px 40px; max-width: calc(100% - 260px); min-height: 100vh;
+  flex-grow: 1; 
+  padding: 30px 40px; 
+  max-width: calc(100% - 260px); 
+  min-height: 100vh;
 }
 
-.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.topbar { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 30px; 
+}
 
+/* BUTTONS */
 button {
-  background: var(--accent); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s;
+  background: var(--accent); 
+  color: white; 
+  border: none; 
+  padding: 8px 16px; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-weight: bold; 
+  transition: 0.2s;
 }
 button:hover { background: #2ea043; transform: scale(1.05); }
 
-/* NEW: Eco Mode Active Style */
-.eco-active {
-  background: #1f6feb !important; /* Cool blue/green */
-  color: white !important;
-  border: 1px solid #388bfd !important;
-  box-shadow: 0 0 15px rgba(56, 139, 253, 0.4);
-}
-
+/* DASHBOARD CONTENT GRID */
 .content { display: flex; gap: 30px; width: 100%; flex-wrap: wrap; }
 .left { flex: 1.5; min-width: 300px; }
 .right { flex: 1; min-width: 300px; }
 
 .card {
-  background: var(--card-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  padding: 25px; border-radius: 16px; margin-bottom: 25px;
-  border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s ease, box-shadow 0.3s ease; width: 100%; 
+  background: var(--card-bg); 
+  backdrop-filter: blur(12px); 
+  -webkit-backdrop-filter: blur(12px);
+  padding: 25px; 
+  border-radius: 16px; 
+  margin-bottom: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+  width: 100%; 
 }
 .card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
-.card h3 { margin-top: 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; font-size: 1.2rem; }
+.card h3 { 
+  margin-top: 0; 
+  border-bottom: 1px solid rgba(255,255,255,0.1); 
+  padding-bottom: 10px; 
+  font-size: 1.2rem; 
+}
 
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 
-.room { padding: 15px; border-radius: 10px; text-align: center; font-weight: bold; box-shadow: inset 0 0 10px rgba(0,0,0,0.2); }
+/* ROOM STATUS BLOCKS */
+.room { 
+  padding: 15px; 
+  border-radius: 10px; 
+  text-align: center; 
+  font-weight: bold; 
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.2); 
+}
 .green { background: rgba(35, 134, 54, 0.8); color: white; }
 .red { background: rgba(218, 54, 51, 0.8); color: white; }
 .yellow { background: rgba(210, 153, 34, 0.8); color: white; }
@@ -73,11 +118,23 @@ button:hover { background: #2ea043; transform: scale(1.05); }
 ul { padding-left: 20px; }
 li { margin-bottom: 8px; }
 
-/* Demand Response Styles */
-body.lockdown { --bg-gradient: linear-gradient(135deg, #2a0a0a 0%, #0d0101 100%); --card-bg: rgba(40, 10, 10, 0.8); --accent: #da3633; }
-body.lockdown .card { border: 1px solid rgba(218, 54, 51, 0.3); box-shadow: 0 8px 32px rgba(218, 54, 51, 0.15); }
+/* --- THEME: EMERGENCY LOCKDOWN (RED) --- */
+body.lockdown { 
+  --bg-gradient: linear-gradient(135deg, #2a0a0a 0%, #0d0101 100%); 
+  --card-bg: rgba(40, 10, 10, 0.8); 
+  --accent: #da3633; 
+}
+body.lockdown .card { 
+  border: 1px solid rgba(218, 54, 51, 0.3); 
+  box-shadow: 0 8px 32px rgba(218, 54, 51, 0.15); 
+}
 body.lockdown .topbar span h2 { color: #da3633; text-shadow: 0 0 10px rgba(218, 54, 51, 0.5); }
-.pulse-red { animation: pulse-border 1.5s infinite; background: #da3633 !important; color: white !important; border: 2px solid #ff7b72; }
+.pulse-red { 
+  animation: pulse-border 1.5s infinite; 
+  background: #da3633 !important; 
+  color: white !important; 
+  border: 2px solid #ff7b72; 
+}
 
 @keyframes pulse-border {
   0% { box-shadow: 0 0 0 0 rgba(218, 54, 51, 0.7); }
@@ -85,28 +142,20 @@ body.lockdown .topbar span h2 { color: #da3633; text-shadow: 0 0 10px rgba(218, 
   100% { box-shadow: 0 0 0 0 rgba(218, 54, 51, 0); }
 }
 
-canvas { width: 100% !important; height: 250px !important; max-height: 250px; }
-/* --- NEW: ECO MODE THEME --- */
+/* --- THEME: ECO MODE (GREEN) --- */
 body.eco-theme {
-  /* A deep, lush forest green gradient */
   --bg-gradient: linear-gradient(135deg, #021a0a 0%, #052e16 100%);
-  /* Slightly tinted green glass cards */
   --card-bg: rgba(10, 40, 20, 0.8);
-  /* Vibrant emerald green for accents */
   --accent: #10b981;
 }
-
 body.eco-theme .card {
   border: 1px solid rgba(16, 185, 129, 0.2);
   box-shadow: 0 8px 32px rgba(16, 185, 129, 0.1);
 }
-
 body.eco-theme .topbar span h2 {
   color: #34d399;
   text-shadow: 0 0 10px rgba(52, 211, 153, 0.4);
 }
-
-/* Update the Eco Button to glow emerald instead of blue */
 .eco-active {
   background: #059669 !important; 
   color: white !important;
@@ -114,23 +163,20 @@ body.eco-theme .topbar span h2 {
   box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
 }
 
-/* --- NEW: HIGH POWER MODE THEME --- */
+/* --- THEME: HIGH POWER MODE (ORANGE) --- */
 body.power-theme {
   --bg-gradient: linear-gradient(135deg, #1e0b04 0%, #3f1504 100%);
   --card-bg: rgba(40, 20, 10, 0.8);
   --accent: #f97316;
 }
-
 body.power-theme .card {
   border: 1px solid rgba(249, 115, 22, 0.2);
   box-shadow: 0 8px 32px rgba(249, 115, 22, 0.1);
 }
-
 body.power-theme .topbar span h2 {
   color: #fdba74;
   text-shadow: 0 0 10px rgba(253, 186, 116, 0.4);
 }
-
 .power-active {
   background: #ea580c !important; 
   color: white !important;
@@ -138,7 +184,7 @@ body.power-theme .topbar span h2 {
   box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
 }
 
-/* --- NEW: PLUTO AI TERMINAL --- */
+/* --- PLUTO AI TERMINAL --- */
 #ai-fab {
   position: fixed;
   bottom: 30px;
@@ -158,7 +204,6 @@ body.power-theme .topbar span h2 {
   transition: 0.3s ease;
   z-index: 1000;
 }
-
 #ai-fab:hover {
   transform: scale(1.1);
   box-shadow: 0 0 20px rgba(46, 160, 67, 0.4);
@@ -231,4 +276,11 @@ body.power-theme .topbar span h2 {
   font-size: 14px;
   width: 100%;
   outline: none;
+}
+
+/* CHART CANVAS FIX */
+canvas { 
+  width: 100% !important; 
+  height: 250px !important; 
+  max-height: 250px; 
 }
